@@ -41,26 +41,22 @@ export function MarketDetailPage() {
       <h1 style={{ marginTop: "0.5rem" }}>{market.question}</h1>
 
       <div className="row" style={{ marginBottom: "0.5rem" }}>
-        <div className="col">
-          <span className="muted" style={{ fontSize: "0.75rem" }}>YES</span>
-          <div className="green" style={{ fontSize: "1.5rem", fontWeight: 600 }}>
-            ${fmtPrice(market.yes_price)}
-          </div>
+        <div className="col stat">
+          <span className="stat-label">YES</span>
+          <div className="stat-value green">${fmtPrice(market.yes_price)}</div>
         </div>
-        <div className="col">
-          <span className="muted" style={{ fontSize: "0.75rem" }}>NO</span>
-          <div className="red" style={{ fontSize: "1.5rem", fontWeight: 600 }}>
-            ${fmtPrice(market.no_price)}
-          </div>
+        <div className="col stat">
+          <span className="stat-label">NO</span>
+          <div className="stat-value red">${fmtPrice(market.no_price)}</div>
         </div>
-        <div className="col">
-          <span className="muted" style={{ fontSize: "0.75rem" }}>Volume 24h</span>
-          <div style={{ fontSize: "1.5rem", fontWeight: 600 }}>${fmtUsdc(market.volume_24h)}</div>
+        <div className="col stat">
+          <span className="stat-label">Volume 24h</span>
+          <div className="stat-value">${fmtUsdc(market.volume_24h)}</div>
         </div>
       </div>
 
       {market.resolved && (
-        <div className="card" style={{ background: "rgba(210, 153, 34, 0.1)" }}>
+        <div className="notice notice-yellow">
           <strong>Resolved · {market.outcome === 0 ? "YES" : "NO"} won.</strong>{" "}
           Holders of the winning side can redeem 1 USDC per token in Portfolio.
         </div>
@@ -81,7 +77,7 @@ export function MarketDetailPage() {
         </button>
       </div>
 
-      <div className="grid grid-2">
+      <div className={market.resolved ? "grid" : "grid grid-2"}>
         <div className="card">
           <h3>Orderbook ({outcome === 0 ? "YES" : "NO"})</h3>
           <Orderbook
@@ -89,16 +85,16 @@ export function MarketDetailPage() {
             onClickLevel={(price, side) => setPrefill({ price, side })}
           />
         </div>
-        <div>
-          {!market.resolved && (
+        {!market.resolved && (
+          <div>
             <PlaceOrderForm
               market={market}
               outcome={outcome}
               prefillPrice={prefill.price}
               prefillSide={prefill.side}
             />
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="spacer" />

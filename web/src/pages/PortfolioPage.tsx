@@ -56,23 +56,17 @@ export function PortfolioPage() {
 
       <div className="card">
         <div className="row">
-          <div className="col">
-            <span className="muted" style={{ fontSize: "0.75rem" }}>USDC balance</span>
-            <div style={{ fontSize: "1.5rem", fontWeight: 600 }}>
-              ${fmtUsdc(portfolio.usdc_balance)}
-            </div>
+          <div className="col stat">
+            <span className="stat-label">USDC balance</span>
+            <div className="stat-value">${fmtUsdc(portfolio.usdc_balance)}</div>
           </div>
-          <div className="col">
-            <span className="muted" style={{ fontSize: "0.75rem" }}>Open orders</span>
-            <div style={{ fontSize: "1.5rem", fontWeight: 600 }}>
-              {portfolio.open_orders_count}
-            </div>
+          <div className="col stat">
+            <span className="stat-label">Open orders</span>
+            <div className="stat-value">{portfolio.open_orders_count}</div>
           </div>
-          <div className="col">
-            <span className="muted" style={{ fontSize: "0.75rem" }}>Positions</span>
-            <div style={{ fontSize: "1.5rem", fontWeight: 600 }}>
-              {portfolio.positions.length}
-            </div>
+          <div className="col stat">
+            <span className="stat-label">Positions</span>
+            <div className="stat-value">{portfolio.positions.length}</div>
           </div>
         </div>
       </div>

@@ -1,20 +1,25 @@
-import { Routes, Route, Navigate, NavLink, Outlet } from "react-router-dom";
+import { Routes, Route, Navigate, NavLink, Outlet, Link } from "react-router-dom";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { MarketsPage } from "./pages/MarketsPage";
 import { MarketDetailPage } from "./pages/MarketDetailPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { AdminPage } from "./pages/AdminPage";
+import { AboutPage } from "./pages/AboutPage";
+import { TermsPage } from "./pages/TermsPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
 
 function Layout() {
+  const year = new Date().getFullYear();
   return (
-    <>
+    <div className="app-shell">
       <header>
         <div className="container">
-          <div>
-            <h2 style={{ margin: 0, display: "inline-block", marginRight: "2rem" }}>
-              CTF CLOB
-            </h2>
-            <nav style={{ display: "inline-block" }}>
+          <div className="brand-row">
+            <NavLink to="/" end className="brand">
+              <span className="brand-mark" aria-hidden />
+              <span className="brand-name">Predex</span>
+            </NavLink>
+            <nav>
               <NavLink to="/" end>
                 Markets
               </NavLink>
@@ -30,7 +35,17 @@ function Layout() {
           <Outlet />
         </div>
       </main>
-    </>
+      <footer className="site-footer">
+        <div className="container">
+          <span>© {year} Predex. Prediction markets on Arbitrum.</span>
+          <div className="footer-links">
+            <Link to="/about">About</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/privacy">Privacy</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
 
@@ -42,6 +57,9 @@ export function App() {
         <Route path="markets/:marketId" element={<MarketDetailPage />} />
         <Route path="portfolio" element={<PortfolioPage />} />
         <Route path="admin" element={<AdminPage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="terms" element={<TermsPage />} />
+        <Route path="privacy" element={<PrivacyPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
