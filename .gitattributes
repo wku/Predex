@@ -1,0 +1,27 @@
+* text=auto eol=lf
+
+*.sh         text eol=lf
+*.py         text eol=lf
+*.ts         text eol=lf
+*.tsx        text eol=lf
+*.js         text eol=lf
+*.mjs        text eol=lf
+*.sol        text eol=lf
+*.md         text eol=lf
+*.json       text eol=lf
+*.toml       text eol=lf
+*.yaml       text eol=lf
+*.yml        text eol=lf
+
+# binary
+*.png        binary
+*.jpg        binary
+*.ico        binary
+*.pdf        binary
+
+# linguist hints
+contracts/artifacts/**     linguist-generated=true
+contracts/typechain-types/** linguist-generated=true
+*.lock                     linguist-generated=true
+package-lock.json          linguist-generated=true
+uv.lock                    linguist-generated=true

@@ -1,0 +1,45 @@
+[project]
+name = "ctf-clob-backend"
+version = "0.1.0"
+description = "CTF prediction market CLOB backend"
+requires-python = ">=3.13"
+dependencies = [
+    "litestar[standard]>=2.13",
+    "msgspec>=0.18",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.29",
+    "alembic>=1.13",
+    "redis[hiredis]>=5.0",
+    "web3>=7.0",
+    "eth-account>=0.13",
+    "eth-utils>=4.1",
+    "eth-abi>=5.1",
+    "uvloop>=0.20",
+    "structlog>=24.1",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "PIE", "SIM", "RUF"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]

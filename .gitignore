@@ -1,0 +1,60 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+.uv/
+
+# hardhat / solidity
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+contracts/coverage.json
+contracts/deployments/*.json
+!contracts/deployments/.gitkeep
+
+# vite / web build
+web/dist/
+web/.vite/
+
+# env (per workspace, never commit secrets)
+.env
+.env.local
+.env.*.local
+backend/.env
+contracts/.env
+web/.env
+examples/market-maker/.env
+
+# local dev state (logs, pids, demo seeds)
+.local-state/
+*.log
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# claude code memory (per-machine)
+.claude/
